@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ProLounge | 기구설계 · 제품개발 전문</title>
+  <meta name="description" content="ProLounge - 아이디어를 제품으로. 기구설계 · 시제품 · 양산개발 전문." />
+  <style>
+    :root {
+      --ink:#0a2540; --bg:#f8f9fa; --card:#ffffff; --muted:#6b7280; --accent:#2563eb;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,'Noto Sans KR',Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:#111}
+    header{background:var(--ink);color:#fff;padding:56px 16px;text-align:center}
+    header h1{margin:0 0 8px;font-size:32px;letter-spacing:.2px}
+    header p{margin:0;color:#dbeafe}
+    main{max-width:960px;margin:32px auto;padding:0 16px}
+    section{margin:24px 0;background:var(--card);border-radius:16px;box-shadow:0 6px 24px rgba(16,24,40,.06);padding:24px}
+    h2{margin:0 0 12px;color:var(--ink);font-size:20px}
+    ul{margin:8px 0 0 20px;padding:0}
+    li{margin:6px 0;color:#111}
+    .muted{color:var(--muted)}
+    /* form */
+    form{display:grid;gap:12px;margin-top:8px}
+    label{display:block;font-weight:600;margin-bottom:6px}
+    input, textarea{width:100%;padding:12px 14px;border:1px solid #e5e7eb;border-radius:10px;font-size:15px;background:#fff}
+    textarea{min-height:120px;resize:vertical}
+    .row{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+    button{appearance:none;border:0;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer;background:var(--accent);color:#fff}
+    button:hover{filter:brightness(.95)}
+    .success{display:none;margin-top:10px;padding:12px;border-radius:10px;background:#ecfdf5;color:#065f46;font-weight:600}
+    .error{display:none;margin-top:10px;padding:12px;border-radius:10px;background:#fef2f2;color:#991b1b;font-weight:600}
+    footer{text-align:center;color:var(--muted);padding:32px 16px}
+    @media (max-width:720px){.row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ProLounge</h1>
+    <p>아이디어를 제품으로 · 기구설계 · 시제품 · 양산개발</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>🚀 우리의 미션</h2>
+      <p class="muted">
+        ProLounge는 <strong>아이디어를 현실로 구현</strong>하는 파트너입니다. 기구설계부터 시제품, 양산 단계까지
+        한 번에 이어지는 End-to-End 서비스를 제공합니다.
+      </p>
+    </section>
+
+    <section>
+      <h2>🛠 주요 서비스</h2>
+      <ul>
+        <li>제품 아이디어 → 3D CAD 기구설계</li>
+        <li>시제품 제작 및 양산 대응</li>
+        <li>구조/내구 해석 및 최적화</li>
+        <li>스타트업/제조사 맞춤 컨설팅</li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>📞 문의하기</h2>
+      <p class="muted">아래 양식을 제출하시면 바로 접수됩니다. (별도 가입 필요 없음)</p>
+
+      <!-- Netlify Forms -->
+      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="company" id="contact-form">
+        <!-- Netlify 정적 폼 인식용 -->
+        <input type="hidden" name="form-name" value="contact" />
+        <!-- 스팸 방지용 honeypot (사용자는 보지 못함) -->
+        <p style="display:none;">
+          <label>회사명(비워두세요): <input name="company" /></label>
+        </p>
+
+        <div class="row">
+          <p>
+            <label>이름</label>
+            <input type="text" name="name" placeholder="홍길동" required />
+          </p>
+          <p>
+            <label>이메일</label>
+            <input type="email" name="email" placeholder="you@example.com" required />
+          </p>
+        </div>
+
+        <p>
+          <label>프로젝트 개요 / 문의 내용</label>
+          <textarea name="message" placeholder="예) 소형가전 하우징 설계 의뢰, 예상 일정 4주, 예산 범위 등" required></textarea>
+        </p>
+
+        <!-- (선택) 파일 업로드가 필요하면 아래 주석 해제
+        <p>
+          <label>참고 파일 첨부</label>
+          <input type="file" name="attachment" />
+        </p>
+        -->
+
+        <button type="submit">보내기</button>
+        <div class="success" id="success">문의가 접수되었습니다. 빠르게 회신드릴게요!</div>
+        <div class="error" id="error">제출에 실패했습니다. 잠시 후 다시 시도해주세요.</div>
+      </form>
+      <script>
+        // 기본 Netlify Forms는 페이지 이동으로도 충분히 동작합니다.
+        // 아래 스크립트는 "페이지 이동 없이" 성공/실패 메시지를 보여주는 옵션입니다.
+        const form = document.getElementById('contact-form');
+        const success = document.getElementById('success');
+        const error = document.getElementById('error');
+
+        function encode(data){
+          return Object.keys(data).map(k => encodeURIComponent(k) + '=' + encodeURIComponent(data[k])).join('&');
+        }
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const formData = new FormData(form);
+          const body = encode(Object.fromEntries(formData.entries()));
+          try{
+            const res = await fetch('/', {
+              method: 'POST',
+              headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+              body
+            });
+            if(res.ok){
+              success.style.display = 'block';
+              error.style.display = 'none';
+              form.reset();
+            }else{
+              throw new Error('Network response was not ok');
+            }
+          }catch(err){
+            success.style.display = 'none';
+            error.style.display = 'block';
+          }
+        });
+      </script>
+
+      <p class="muted" style="margin-top:10px;">또는 이메일: <strong>yuahn@pro-lounge.com</strong></p>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 ProLounge. All rights reserved.
+  </footer>
+</body>
+</html>
